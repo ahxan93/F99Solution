@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { HeroServiceItem } from "@/lib/service-nav";
 import { ServiceIcon } from "@/components/ui/service-icon";
-import { FacebookIcon, InstagramIcon } from "@/components/ui/social-icons";
 
 /**
  * "Lite" hero scene for phones and low-power devices: the same Earth + tilted rings + orbiting glass
@@ -99,20 +98,10 @@ function Orbiter({
 }
 
 function Card({ service }: { service: HeroServiceItem }) {
-  const Brand =
-    service.hero.brandIcon === "facebook"
-      ? FacebookIcon
-      : service.hero.brandIcon === "instagram"
-        ? InstagramIcon
-        : null;
   return (
     <div className="lite-card">
       <span className="grid size-6 place-items-center rounded-lg bg-white/10">
-        {Brand ? (
-          <Brand className="size-4" />
-        ) : (
-          <ServiceIcon name={service.icon} className="size-4" />
-        )}
+        <ServiceIcon name={service.icon} className="size-4" />
       </span>
       <span className="text-center text-[9.5px] leading-tight font-semibold">
         {service.hero.short}

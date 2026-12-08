@@ -54,10 +54,8 @@ export function aboutPageSchemas(): JsonLd[] {
       ...(founder.photo ? { image: absoluteUrl(founder.photo) } : {}),
       alumniOf: { "@type": "CollegeOrUniversity", name: founder.university },
       knowsAbout: [
-        "Digital marketing",
-        "Performance advertising",
-        "Meta Ads",
-        "Google Ads",
+        "Search engine optimisation",
+        "Web development",
         "CRM automation",
         "Full-stack web development",
       ],
@@ -79,7 +77,6 @@ export function localBusinessSchema(): JsonLd {
     description: siteConfig.description,
     telephone: contact.phoneSchema,
     email: contact.email,
-    priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
       streetAddress: contact.address.street,

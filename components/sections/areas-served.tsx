@@ -39,7 +39,7 @@ export function AreasServed({ topic, className }: AreasServedProps) {
       <p className="text-muted mt-5 text-sm">
         Not sure we cover your area?{" "}
         <Link href="/contact" className="text-accent underline underline-offset-4">
-          Contact our Mumbai digital marketing team
+          Contact our Mumbai team
         </Link>{" "}
         and we will tell you how we can help.
       </p>

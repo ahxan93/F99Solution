@@ -13,19 +13,20 @@ export function Hero() {
           <FadeUp>
             <p className="border-border bg-surface/60 text-muted inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur">
               <span className="bg-success size-2 rounded-full" aria-hidden="true" />
-              Digital marketing agency · Mumbai, India
+              SEO, web development &amp; custom software · Mumbai
             </p>
           </FadeUp>
           <FadeUp delay={0.08}>
             <h1 className="mt-6 text-4xl leading-[1.08] font-bold sm:text-5xl md:text-6xl">
-              A <span className="text-gradient">digital marketing agency in Mumbai</span> that turns
-              clicks into customers.
+              SEO, websites and custom software that{" "}
+              <span className="text-gradient">bring you customers.</span>
             </h1>
           </FadeUp>
           <FadeUp delay={0.16}>
             <p className="text-muted mt-6 max-w-xl text-base leading-relaxed md:text-lg">
-              We blend SEO, performance ads, content and custom web technology into one growth
-              system, run by a team of specialists in strategy, design, ads and development.
+              We are an SEO, web development and custom software company in Mumbai. We help you get
+              found on Google, build fast websites and online stores, and create the CRM and tools
+              that handle every enquiry.
             </p>
           </FadeUp>
           <FadeUp delay={0.24}>

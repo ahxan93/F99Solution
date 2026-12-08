@@ -7,7 +7,6 @@ export interface NavLink {
 export const mainNav: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
   { label: "Free Tools", href: "/tools" },
   { label: "Contact", href: "/contact" },
@@ -16,14 +15,12 @@ export const mainNav: NavLink[] = [
 export const footerCompany: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const footerTools: NavLink[] = [
-  { label: "Ad Budget & ROI Calculator", href: "/tools/roi-calculator" },
   { label: "Free Website / SEO Audit", href: "/tools/free-audit" },
 ];
 

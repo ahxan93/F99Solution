@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = `${siteConfig.name} — Digital Marketing Agency in Mumbai`;
+export const alt = `${siteConfig.name} — SEO, Web & Software Company in Mumbai`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,10 +41,10 @@ export default function OpengraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.08, maxWidth: 900 }}>
-          Turn clicks into customers that keep coming back.
+          SEO, websites and custom software that bring you customers.
         </div>
         <div style={{ fontSize: 30, color: "#9cc2ff" }}>
-          SEO · Performance Ads · Social · Web · CRM — Mumbai, India
+          SEO · Websites · Stores · Software · CRM — Mumbai, India
         </div>
       </div>
     </div>,

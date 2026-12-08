@@ -7,10 +7,10 @@ import { LegalPage, type LegalSection } from "@/components/sections/legal-page";
 export const metadata: Metadata = buildMetadata(pageSeo["/terms"], "/terms");
 
 /**
- * TEMPLATE — standard agency terms. Have a qualified professional review
+ * TEMPLATE — standard service terms. Have a qualified professional review
  * (especially liability, payment and jurisdiction clauses) before relying on it.
  */
-const UPDATED = "1 November 2026";
+const UPDATED = "8 December 2026";
 const { name, contact } = siteConfig;
 
 const sections: LegalSection[] = [
@@ -23,15 +23,15 @@ const sections: LegalSection[] = [
   {
     heading: "Our services",
     body: [
-      "We provide digital marketing, design, web development and related services described on this website and in each proposal. Scope, deliverables, timelines and fees are set out in the proposal or invoice you accept.",
+      "We provide SEO, web design, web and software development, CRM, analytics and related services described on this website and in each proposal. Scope, deliverables, timelines and fees are set out in the proposal or invoice you accept.",
     ],
   },
   {
     heading: "Fees and payment",
     list: [
       "Fees are quoted in Indian Rupees (INR) and are exclusive of GST and other applicable taxes unless stated.",
-      "Advertising spend (for example on Meta or Google) is separate and is paid by you directly to the advertising platform from your own account.",
-      "Monthly services are invoiced in advance. Quarterly plans are invoiced every three months at the quoted rate.",
+      "Projects are invoiced as set out in your quote, for example by milestone. Ongoing services are invoiced in advance.",
+      "Third-party costs such as hosting, domains and software licences are paid to those providers unless your quote says otherwise.",
       "Late payments may result in the pause of services until the account is settled.",
     ],
   },
@@ -40,19 +40,19 @@ const sections: LegalSection[] = [
     list: [
       "Provide accurate information, assets and timely approvals we reasonably need.",
       "Ensure you hold the rights to any content, logos and materials you give us.",
-      "Keep ownership of your ad, analytics and website accounts and grant us the access needed to work on them.",
+      "Keep ownership of your analytics, domain, hosting and website accounts and grant us the access needed to work on them.",
     ],
   },
   {
     heading: "No guarantee of results",
     body: [
-      "Marketing performance depends on many factors outside our control, including competition, budget, market conditions and platform changes. We work diligently and transparently, but we do not guarantee specific rankings, traffic, leads, sales or return on ad spend. Any figures on this website, including case studies, calculator outputs and testimonials marked as samples, are illustrative.",
+      "Search and website performance depends on many factors outside our control, including competition, budget, market conditions and platform changes. We work diligently and transparently, but we do not guarantee specific rankings, traffic, leads or sales. Any figures on this website, including case studies and testimonials marked as samples, are illustrative.",
     ],
   },
   {
     heading: "Intellectual property",
     body: [
-      "On full payment, you own the final deliverables created specifically for you (such as logos, website designs and written content), excluding third-party materials, fonts, stock assets and our pre-existing tools, which remain subject to their own licences. We may show non-confidential work in our portfolio unless you ask us not to.",
+      "On full payment, you own the final deliverables created specifically for you (such as website designs, code and written content), excluding third-party materials, fonts, stock assets and our pre-existing tools, which remain subject to their own licences. We may show non-confidential work in our portfolio unless you ask us not to.",
     ],
   },
   {
@@ -64,7 +64,7 @@ const sections: LegalSection[] = [
   {
     heading: "Cancellation and termination",
     body: [
-      "Unless your proposal says otherwise, monthly services can be ended by either party with 30 days' written notice. Fees for work already performed and committed third-party costs remain payable.",
+      "Unless your proposal says otherwise, ongoing services can be ended by either party with 30 days' written notice. Fees for work already performed and committed third-party costs remain payable.",
     ],
   },
   {

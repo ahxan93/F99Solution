@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Briefcase, Check } from "lucide-react";
 import { trendMonths } from "@/data/case-studies";
+import { getService } from "@/data/services";
 import { getCaseStudies, getCaseStudyBySlug } from "@/lib/content";
 import { PageHero } from "@/components/sections/page-hero";
 import { SlotImage } from "@/components/ui/slot-image";
@@ -168,8 +169,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             <ButtonLink href="/tools/free-audit" size="lg">
               Get Free Audit
             </ButtonLink>
-            <ButtonLink href={`/services/${c.serviceSlug}`} size="lg" variant="outline">
-              Explore {c.serviceLabel}
+            {/* Older case studies may point at a service we no longer offer. */}
+            <ButtonLink
+              href={getService(c.serviceSlug) ? `/services/${c.serviceSlug}` : "/services"}
+              size="lg"
+              variant="outline"
+            >
+              {getService(c.serviceSlug) ? `Explore ${c.serviceLabel}` : "Explore our services"}
             </ButtonLink>
           </div>
         </div>

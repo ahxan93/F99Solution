@@ -18,7 +18,7 @@ export function Process() {
       <div className="container-page">
         <SectionHeading
           eyebrow="How we work"
-          title="A proven process, from first call to monthly report"
+          title="A clear process, from first call to ongoing support"
         />
         <ol className="relative mt-16 grid gap-10 lg:grid-cols-5 lg:gap-6">
           {/* connector line (desktop) */}

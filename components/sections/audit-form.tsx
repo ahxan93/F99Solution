@@ -112,7 +112,7 @@ export function AuditForm() {
           id="audit-msg"
           rows={4}
           className={`${inputClass} h-auto py-3`}
-          placeholder="SEO, ads, website speed, social media…"
+          placeholder="SEO, website speed, online store, tracking…"
           {...register("message")}
         />
       </FormField>

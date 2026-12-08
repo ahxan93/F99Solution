@@ -1,6 +1,6 @@
-# F99 Solution — Digital Marketing Agency Website
+# F99 Solution — SEO, Web Development & Custom Software Website
 
-A production-ready agency website with a 3D hero, service/portfolio/blog/pricing pages, free lead-magnet
+A production-ready company website with a 3D hero, service/portfolio/blog pages, free lead-magnet
 tools, a lead-capturing backend and a mini-CRM admin panel.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · GSAP + Lenis ·
@@ -45,9 +45,8 @@ The public site works without MongoDB (forms need it). Admin needs `MONGODB_URI`
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | Agency name, phone, email, WhatsApp, address, hours, socials | [config/site.ts](config/site.ts) (keep `hoursSpec` in sync with `hours`)                             |
 | Navigation and footer links                                  | [config/nav.ts](config/nav.ts)                                                                       |
-| All 17 services (copy, process, FAQs, tools)                 | [data/services.ts](data/services.ts)                                                                 |
+| All 7 services (copy, process, FAQs, tools)                  | [data/services.ts](data/services.ts)                                                                 |
 | Homepage stats, logos, FAQs, testimonial fallbacks           | [data/home.ts](data/home.ts)                                                                         |
-| Pricing plans and quarterly discount                         | [data/pricing.ts](data/pricing.ts)                                                                   |
 | About page, values, tools, certifications                    | [data/about.ts](data/about.ts)                                                                       |
 | Sample case studies                                          | [data/case-studies.ts](data/case-studies.ts)                                                         |
 | Job openings                                                 | [data/careers.ts](data/careers.ts)                                                                   |
@@ -62,7 +61,6 @@ present them as real:
 
 - Client logos, stats, testimonials → `data/home.ts`
 - Case studies and their numbers → `data/case-studies.ts`
-- Pricing figures → `data/pricing.ts`
 - Phone, email, WhatsApp, address, social links → `config/site.ts`
 - Certifications and founder photo → `data/about.ts` / About page
 - Privacy Policy and Terms are **templates** — have a qualified professional review them.
@@ -82,7 +80,7 @@ notes, follow-up date), **CSV export** of the filtered list, and CRUD for testim
 
 ## 5. How the backend works
 
-All forms (contact, free audit, ROI report, newsletter, exit-intent popup) `POST` to `/api/leads`:
+All forms (contact, free audit, newsletter, exit-intent popup) `POST` to `/api/leads`:
 
 1. Reject oversized/invalid JSON → 2. silently drop honeypot hits → 3. validate with the shared Zod schemas
    (`lib/validators.ts`) → 4. rate-limit **5 submissions / IP / 10 min** (MongoDB-backed, serverless-safe) →
@@ -126,7 +124,7 @@ npm run seed:admin
 - [ ] Visit `/sitemap.xml` and `/robots.txt`; submit the sitemap in Google Search Console.
 - [ ] Test the share image: `/opengraph-image`.
 - [ ] Replace all SAMPLE content (section 3) and review the legal pages.
-- [ ] Verify tracking in GA4/Meta Events Manager after accepting the cookie banner.
+- [ ] Verify tracking in GA4 (and Meta Events Manager, if you set a pixel) after accepting the cookie banner.
 
 **Email on Vercel:** use an SMTP provider with generous limits (Brevo, Amazon SES, Zoho, Resend SMTP) for
 production. Gmail works for low volume with an App Password.
@@ -149,7 +147,7 @@ production. Gmail works for low volume with an App Password.
 app/            routes (public pages, /admin, /api)
 components/     ui · layout · sections · three (3D) · admin · seo · analytics
 config/         site + navigation configuration
-data/           editable content (services, pricing, case studies, ...)
+data/           editable content (services, case studies, ...)
 content/blog/   MDX blog posts
 lib/            validators, db, mail, rate-limit, SEO, consent, utilities
 models/         Mongoose models (Lead, Testimonial, CaseStudy, AdminUser, RateLimit)
@@ -163,10 +161,10 @@ Verified on the production build with Lighthouse (headless Chrome, local server)
 
 - **Desktop (home):** Performance 85–98 with the 3D hero (inner pages without 3D: 99–100), Best Practices 100, SEO 100. Accessibility is 96 on desktop: an audit snapshot can catch two moving hero cards partly overlapping, which shrinks one card's clickable area below 24 px (WCAG target size). It is 100 on mobile.
 - **Mobile (simulated, throttled), home page:** Performance **74–78 with the 3D scene on phones** (LCP ≈ 1 s; the cost is JavaScript / blocking time, TBT ≈ 1.1–1.4 s, and ~+350 KB) vs **88–91 with phones on the static orb**. So the 3D scene on phones costs about 12–15 points and sits **below the 85+ target**. Inner pages without 3D: 88–96 (not re-measured after the hero redesign). Accessibility 100, Best Practices 100, SEO 100. Run-to-run variance is about ±8.
-- **3D hero:** a NASA Blue Marble Earth with a day/night shader (city lights from NASA Black Marble on the dark side), lit clouds, a fresnel atmosphere, 4 glowing rings (3 blue, 1 orange) with travelling light particles, drifting glass shards, Bloom (post-processing), and 8 orbiting glass service cards that are real links (hover pauses the orbit, Tab-focusable, click navigates). Cards are driven by the `hero` field in [data/services.ts](data/services.ts) (label, phone label, order, optional brand icon), not hard-coded. Lazy-loaded after the browser is idle, `dpr` capped at `[1, 2]`, rendering paused when scrolled off-screen. The orbit is fitted to the canvas size and re-fitted on resize. Desktop loads ~480 KB of WebP textures. **Under 768 px** (and on weaker devices): 1024px textures (~75 KB), no clouds, no Bloom, fewer particles, a smaller Earth below the hero text, and 4 compact cards. `prefers-reduced-motion`: no spin, no orbit, no particle or shard motion, a still, deliberately composed frame, and rendering on demand. Devices with ≤ 2 cores / ≤ 2 GB RAM get the static orb. If WebGL or a texture fails, the orb is shown instead of an error.
+- **3D hero:** a NASA Blue Marble Earth with a day/night shader (city lights from NASA Black Marble on the dark side), lit clouds, a fresnel atmosphere, 4 glowing rings (3 blue, 1 orange) with travelling light particles, drifting glass shards, Bloom (post-processing), and 7 orbiting glass service cards that are real links (hover pauses the orbit, Tab-focusable, click navigates). Cards are driven by the `hero` field in [data/services.ts](data/services.ts) (label, phone label, order), not hard-coded. Lazy-loaded after the browser is idle, `dpr` capped at `[1, 2]`, rendering paused when scrolled off-screen. The orbit is fitted to the canvas size and re-fitted on resize. Desktop loads ~480 KB of WebP textures. **Under 768 px** (and on weaker devices): 1024px textures (~75 KB), no clouds, no Bloom, fewer particles, a smaller Earth below the hero text, and 4 compact cards. `prefers-reduced-motion`: no spin, no orbit, no particle or shard motion, a still, deliberately composed frame, and rendering on demand. Devices with ≤ 2 cores / ≤ 2 GB RAM get the static orb. If WebGL or a texture fails, the orb is shown instead of an error.
 - **Phones and the 85+ target:** to put phones back on the static orb (recovers the ~12–15 mobile points), set `SCENE_ON_PHONES = false` at the top of [components/three/hero-canvas.tsx](components/three/hero-canvas.tsx).
 - A crawl of all 39 sitemap pages found no broken internal links and exactly one `h1`, title, description and canonical per page.
-- Browser tests cover navigation, theme toggle, pricing toggle, filters, search, ROI calculator, every form, the cookie banner, consent-gated tracking, exit-intent popup, and the mobile menu.
+- Browser tests cover navigation, theme toggle, filters, search, every form, the cookie banner, consent-gated tracking, exit-intent popup, and the mobile menu.
 
 Re-run Lighthouse yourself after you replace the placeholder content and connect real analytics, since
 third-party scripts (GA/GTM/Pixel) will affect scores.

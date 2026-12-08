@@ -7,7 +7,6 @@ import {
   Briefcase,
   Code2,
   GraduationCap,
-  Megaphone,
   PenTool,
   Quote,
   Search,
@@ -40,27 +39,22 @@ const teamRoles = [
   {
     Icon: Search,
     title: "SEO Specialists",
-    text: "Technical audits, on-page optimisation, local SEO and content planning that grow organic enquiries.",
-  },
-  {
-    Icon: Megaphone,
-    title: "Performance Marketers",
-    text: "Meta Ads and Google Ads, tracking and conversion work, managed against cost per lead and return on ad spend.",
+    text: "Technical audits, on-page optimisation, local SEO and Google Business Profile work that grow organic enquiries.",
   },
   {
     Icon: PenTool,
-    title: "Content & Creative",
-    text: "Writers, designers and video editors who produce posts, reels, ad creatives and website copy.",
+    title: "Web Designers",
+    text: "Designers who plan clear page structures and mobile-first interfaces for websites, stores and software.",
   },
   {
     Icon: Code2,
-    title: "Web & CRM Developers",
-    text: "Developers who build websites, web applications, tracking setups and CRM automations.",
+    title: "Developers",
+    text: "Developers who build websites, online stores, web applications, tracking setups and CRM automations.",
   },
   {
     Icon: UserCheck,
-    title: "Account Managers",
-    text: "Your day-to-day contact. They coordinate the team, run reviews and keep reporting clear.",
+    title: "Project & Account Managers",
+    text: "Your day-to-day contact. They coordinate the team, manage timelines and keep reporting clear.",
   },
 ];
 
@@ -69,12 +63,12 @@ const teamRoles = [
  * anything that is not accurate and have Ahsan approve the quote before launch.
  */
 const founderStory = [
-  `${siteConfig.founder.name}, ${siteConfig.founder.title} of ${siteConfig.name}, holds an ${siteConfig.founder.qualification} and has spent more than ${siteConfig.founder.experienceYears} years working across digital marketing, performance advertising on Meta and Google, CRM implementation and full-stack web development.`,
-  "He started the agency after noticing a gap many businesses run into: marketing teams that could run ads but could not fix the website or tracking behind them, and developers who could build a site without understanding how customers find it. He set out to bring both skills into one team, so strategy, creative and technology work together.",
-  "His approach is data-driven. Every plan starts with what a customer is worth to the business, every campaign is tracked from day one and every client receives transparent monthly reporting they can understand. He prefers long-term growth to quick tricks, and he will tell a client when a channel is not yet worth their money.",
+  `${siteConfig.founder.name}, ${siteConfig.founder.title} of ${siteConfig.name}, holds an ${siteConfig.founder.qualification} and has spent more than ${siteConfig.founder.experienceYears} years working across SEO, web development, CRM implementation and full-stack software.`,
+  "He started the company after noticing a gap many businesses run into: SEO advice that never reached the website, and developers who could build a site without understanding how customers find it. He set out to bring both skills into one team, so search, design and technology work together.",
+  "His approach is data-driven. Every plan starts with what a customer is worth to the business, every project is tracked from day one and every client receives clear reporting they can understand. He prefers durable results to quick tricks, and he will tell a client when something is not yet worth building.",
 ];
 const founderQuote =
-  "Good marketing should be easy to explain and easy to measure. If we cannot show you what it earns, we should change it.";
+  "Good work should be easy to explain and easy to measure. If we cannot show you what it does for your business, we should change it.";
 
 const realCertifications = certifications.filter((c) => !/placeholder/i.test(c.name));
 
@@ -86,7 +80,7 @@ export default function AboutPage() {
     {
       Icon: BarChart3,
       label: "Focus",
-      value: "Meta and Google Ads, CRM, full-stack development",
+      value: "SEO, web development, CRM and full-stack software",
     },
   ];
 
@@ -106,11 +100,11 @@ export default function AboutPage() {
         eyebrow="About us"
         title={
           <>
-            A digital marketing company in Mumbai{" "}
+            A web development company in Mumbai{" "}
             <span className="text-gradient">built around specialists</span>
           </>
         }
-        description={`${siteConfig.name} is a digital marketing company in Mumbai. Our team of SEO specialists, performance marketers, creatives and developers helps businesses across India grow with strategy, content and technology.`}
+        description={`${siteConfig.name} is an SEO, web development and custom software company in Mumbai. Our SEO specialists, web designers and developers help businesses across India win more customers.`}
       />
 
       {/* Who we are */}
@@ -118,7 +112,7 @@ export default function AboutPage() {
         <Reveal>
           <p className="text-accent text-xs font-semibold tracking-[0.2em] uppercase">Who we are</p>
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">
-            One team for marketing and technology
+            One team for search and technology
           </h2>
           <SlotImage
             slot="about-story"
@@ -131,9 +125,9 @@ export default function AboutPage() {
           <div className="text-muted space-y-4 leading-relaxed">
             <p>
               We started {siteConfig.name} to close a gap we kept seeing. Businesses were stuck
-              between agencies that run ads but cannot fix the website, and developers who build
-              sites without understanding marketing. We bring both under one roof, so planning,
-              creative, ads, search and technology work as a single system.
+              between SEO advice that never reaches the website, and developers who build sites
+              without thinking about how customers find them. We bring both under one roof, so
+              search, design and software work as a single system.
             </p>
             <p>
               Today we offer {services.length} specialised services, from{" "}
@@ -154,7 +148,7 @@ export default function AboutPage() {
               We are based in {siteConfig.contact.address.city}, India, and we work with clients
               across the country and abroad. See{" "}
               <Link href="/services" className="text-accent underline underline-offset-4">
-                all of our digital marketing services
+                all of our services
               </Link>{" "}
               or{" "}
               <Link href="/contact" className="text-accent underline underline-offset-4">
@@ -252,8 +246,8 @@ export default function AboutPage() {
       <section aria-labelledby="team-heading" className="container-page py-24">
         <SectionHeading
           eyebrow="Our team"
-          title="Our team of digital marketing specialists"
-          description="We organise our work around specialist roles, so each part of your campaign is handled by someone who does it every day."
+          title="Our team of specialists"
+          description="We organise our work around specialist roles, so each part of your project is handled by someone who does it every day."
         />
         <h2 id="team-heading" className="sr-only">
           Team roles
@@ -264,9 +258,9 @@ export default function AboutPage() {
           sizes="(min-width: 1280px) 1200px, 92vw"
           className="border-border mt-12 aspect-[16/7] rounded-3xl border"
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {teamRoles.map(({ Icon, title, text }, i) => (
-            <Reveal key={title} delay={(i % 3) * 0.07}>
+            <Reveal key={title} delay={(i % 4) * 0.07}>
               <div className="border-border bg-surface h-full rounded-3xl border p-7">
                 <span className="bg-accent/10 text-accent grid size-12 place-items-center rounded-2xl">
                   <Icon className="size-6" aria-hidden="true" />
@@ -286,7 +280,7 @@ export default function AboutPage() {
       {/* Tools */}
       <section className="bg-surface border-border border-y py-24">
         <div className="container-page">
-          <SectionHeading eyebrow="Tools & platforms" title="The stack behind your growth" />
+          <SectionHeading eyebrow="Tools & platforms" title="The stack behind our work" />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {toolGroups.map((g) => (
               <Reveal key={g.group}>

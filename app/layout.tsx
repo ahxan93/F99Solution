@@ -27,7 +27,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Digital Marketing Agency in Mumbai`,
+    default: `${siteConfig.name} — SEO, Web & Software Company in Mumbai`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

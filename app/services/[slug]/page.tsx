@@ -20,14 +20,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 
 type Params = { slug: string };
 
-/** Services where a budget calculator is the natural next step. */
-const AD_SERVICES = new Set([
-  "meta-ads",
-  "google-ads",
-  "landing-pages-funnels",
-  "ecommerce-marketing",
-]);
-
 const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function generateStaticParams(): Params[] {
@@ -108,7 +100,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             <li aria-hidden="true">/</li>
             <li>
               <Link href="/services" className="hover:text-accent">
-                Digital marketing services in Mumbai
+                SEO and web development services in Mumbai
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -270,8 +262,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         >
           <H2 id="cost-heading">What affects the cost of {service.topic}?</H2>
           <p className="text-muted mt-3 max-w-3xl">
-            We quote a fixed price after we understand your goals, so there are no surprises. These
-            are the factors that move it:
+            Every project is different, so we give a fixed quote after a free call. These are the
+            things that shape it:
           </p>
           <ul className="mt-6 space-y-3">
             {service.costFactors.map((c) => (
@@ -281,32 +273,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm">
-            Compare our{" "}
-            <Link href="/pricing" className="text-accent underline underline-offset-4">
-              digital marketing packages and pricing in India
-            </Link>
-            {AD_SERVICES.has(slug) ? (
-              <>
-                , or estimate your return with the{" "}
-                <Link
-                  href="/tools/roi-calculator"
-                  className="text-accent underline underline-offset-4"
-                >
-                  free ad budget calculator for India
-                </Link>
-                .
-              </>
-            ) : (
-              <>
-                , or{" "}
-                <Link href="/tools/free-audit" className="text-accent underline underline-offset-4">
-                  request a free audit in Mumbai
-                </Link>{" "}
-                to get a tailored quote.
-              </>
-            )}
-          </p>
+          <ButtonLink href="/contact" size="lg" className="mt-8">
+            Get a free quote <ArrowRight className="size-4" aria-hidden="true" />
+          </ButtonLink>
         </section>
 
         {/* Results */}
@@ -367,14 +336,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 <BookOpen className="size-4" aria-hidden="true" /> Read our guide: {postMeta.title}
               </Link>
             )}
-            <Link
-              href={`/contact?plan=custom`}
-              className="text-accent underline underline-offset-4"
-            >
+            <Link href="/contact" className="text-accent underline underline-offset-4">
               Contact our Mumbai team about {service.topic}
             </Link>
             <Link href="/portfolio" className="text-accent underline underline-offset-4">
-              See digital marketing case studies from India
+              See our case studies
             </Link>
           </div>
         </section>

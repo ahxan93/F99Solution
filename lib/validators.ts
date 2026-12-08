@@ -16,6 +16,7 @@ const phone = z
 const name = z.string().trim().min(2, "Please enter your name").max(80);
 const email = z.string().trim().toLowerCase().email("Enter a valid email address");
 
+/** "calculator" is retired (no form submits it) but stays so old leads remain valid and readable. */
 export const leadSources = ["contact", "audit", "calculator", "newsletter", "exit-intent"] as const;
 export type LeadSource = (typeof leadSources)[number];
 
@@ -36,23 +37,12 @@ export const auditSchema = z.object({
   hp: honeypot,
 });
 
-export const calculatorReportSchema = z.object({
-  source: z.literal("calculator"),
-  name,
-  email,
-  phone: phone.optional().or(z.literal("")),
-  /** Snapshot of the calculator inputs/results sent with the lead. */
-  details: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
-  hp: honeypot,
-});
-
 export const contactSchema = z.object({
   source: z.literal("contact"),
   name,
   email,
   phone,
   service: z.string().trim().min(1, "Please choose a service"),
-  budget: z.string().trim().min(1, "Please choose a budget range"),
   message: z.string().trim().min(10, "Tell us a little more (min 10 characters)").max(2000),
   hp: honeypot,
 });
@@ -74,12 +64,10 @@ export const exitIntentSchema = z.object({
 /** Any lead submission accepted by POST /api/leads. */
 export const leadSchema = z.discriminatedUnion("source", [
   auditSchema,
-  calculatorReportSchema,
   contactSchema,
   newsletterSchema,
   exitIntentSchema,
 ]);
 
 export type AuditInput = z.input<typeof auditSchema>;
-export type CalculatorReportInput = z.input<typeof calculatorReportSchema>;
 export type LeadInput = z.input<typeof leadSchema>;

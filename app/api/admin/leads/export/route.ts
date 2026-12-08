@@ -56,7 +56,7 @@ export async function GET(req: Request) {
       .join(","),
   );
 
-  // BOM so Excel opens UTF-8 (₹ symbols etc.) correctly.
+  // BOM so Excel opens UTF-8 text correctly.
   const csv = "﻿" + [header.map(csvEscape).join(","), ...rows].join("\r\n");
   const stamp = new Date().toISOString().slice(0, 10);
   return new NextResponse(csv, {

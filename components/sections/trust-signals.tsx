@@ -12,17 +12,17 @@ const signals = [
   {
     Icon: ClipboardCheck,
     title: "A documented process",
-    text: "Every engagement follows the same steps: audit, plan, execute, optimise and report. You always know what happens next.",
+    text: "Every project follows the same steps: discover, plan, build, launch and improve. You always know what happens next.",
   },
   {
     Icon: FileBarChart,
     title: "Transparent reporting",
-    text: "You get a plain-language report every month, with the numbers that matter to your business and what we will change.",
+    text: "You get plain-language updates, with the numbers that matter to your business and what we will change.",
   },
   {
     Icon: KeyRound,
-    title: "You own your accounts",
-    text: "Ad accounts, analytics, domains and websites stay in your name, with full access for you at all times.",
+    title: "You own your work",
+    text: "Code, analytics, domains and websites stay in your name, with full access for you at all times.",
   },
   {
     Icon: ShieldCheck,
@@ -43,7 +43,7 @@ export function TrustSignals({ variant = "full" }: TrustSignalsProps) {
         <SectionHeading
           eyebrow="Why you can trust us"
           title="How we work, and what you can expect"
-          description="Marketing works best when it is measurable and honest. These are the standards every project follows."
+          description="Good work is measurable and honest. These are the standards every project follows."
         />
       ) : (
         <h2 id="trust-heading" className="text-2xl font-bold md:text-3xl">
@@ -73,7 +73,7 @@ export function TrustSignals({ variant = "full" }: TrustSignalsProps) {
           </Link>{" "}
           or see the{" "}
           <Link href="/about" className="text-accent underline underline-offset-4">
-            specialists behind our digital marketing company in Mumbai
+            specialists behind our web development company in Mumbai
           </Link>
           .
         </p>

@@ -10,7 +10,7 @@ interface PageHeroProps {
   background?: ReactNode;
 }
 
-/** Shared hero used by inner pages (services, about, pricing, ...). */
+/** Shared hero used by inner pages (services, about, contact, ...). */
 export function PageHero({ eyebrow, title, description, children, background }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden">

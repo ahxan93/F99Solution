@@ -4,24 +4,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { contactSchema, type LeadInput } from "@/lib/validators";
-import { budgetRanges } from "@/lib/lead-constants";
 import { useLeadSubmit } from "@/lib/use-lead-submit";
 import { FormField, Honeypot, inputClass } from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
 
 type ContactValues = Extract<LeadInput, { source: "contact" }>;
 
-interface ContactFormProps {
-  serviceTitles: string[];
-  defaultService?: string;
-  defaultMessage?: string;
-}
-
-export function ContactForm({
-  serviceTitles,
-  defaultService = "",
-  defaultMessage = "",
-}: ContactFormProps) {
+export function ContactForm({ serviceTitles }: { serviceTitles: string[] }) {
   const { status, error, submit } = useLeadSubmit();
   const {
     register,
@@ -30,7 +19,7 @@ export function ContactForm({
     formState: { errors },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { source: "contact", service: defaultService, message: defaultMessage },
+    defaultValues: { source: "contact", service: "", message: "" },
   });
 
   const onSubmit = async (values: ContactValues) => {
@@ -114,24 +103,6 @@ export function ContactForm({
           </select>
         </FormField>
       </div>
-      <FormField label="Budget range" htmlFor="c-budget" required error={errors.budget?.message}>
-        <select
-          id="c-budget"
-          className={inputClass}
-          aria-invalid={!!errors.budget}
-          {...register("budget")}
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Select a range…
-          </option>
-          {budgetRanges.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
-      </FormField>
       <FormField
         label="How can we help?"
         htmlFor="c-message"

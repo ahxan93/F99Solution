@@ -19,7 +19,7 @@ export function WhyUs() {
       <div className="container-page">
         <SectionHeading
           eyebrow="Why choose us"
-          title="An agency that behaves like your in-house growth team"
+          title="A team that works like part of your business"
         />
         <Reveal>
           <SlotImage

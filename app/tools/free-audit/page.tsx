@@ -11,7 +11,7 @@ const included = [
   "Website speed, mobile and usability review",
   "On-page and technical SEO health check",
   "Google Business Profile and local visibility check",
-  "Ad account and conversion-tracking review",
+  "Conversion-tracking review (GA4 and Tag Manager)",
   "A short list of prioritised quick wins",
 ];
 
@@ -22,10 +22,10 @@ export default function FreeAuditPage() {
         eyebrow="Free audit"
         title={
           <>
-            Free SEO audit in Mumbai for your <span className="text-gradient">website and ads</span>
+            Free SEO audit in Mumbai for your <span className="text-gradient">website</span>
           </>
         }
-        description="Request a free SEO audit from our Mumbai team. Share a few details and we send a personalised review of your website, search visibility, ads and tracking, with no obligation."
+        description="Request a free SEO audit from our Mumbai team. Share a few details and we send a personalised review of your website, search visibility and tracking, with no obligation."
       />
       <section className="container-page grid gap-10 pb-24 lg:grid-cols-[1fr_1.2fr]">
         <div>

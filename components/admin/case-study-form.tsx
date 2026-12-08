@@ -190,6 +190,10 @@ export function CaseStudyForm({
             onChange={(e) => set("serviceSlug", e.target.value)}
             className={inputClass}
           >
+            {/* Keep an old case study's retired service selectable, so editing never changes it. */}
+            {v.serviceSlug && !services.some((s) => s.slug === v.serviceSlug) && (
+              <option value={v.serviceSlug}>{v.serviceLabel || v.serviceSlug} (retired)</option>
+            )}
             {services.map((s) => (
               <option key={s.slug} value={s.slug}>
                 {s.title}
@@ -198,7 +202,7 @@ export function CaseStudyForm({
           </select>
         </FormField>
         {text("serviceLabel", "Service label (short)", {
-          hint: "e.g. Meta Ads. Blank = full service name",
+          hint: "e.g. Local SEO. Blank = full service name",
         })}
         {text("metric", "Headline metric", { required: true, hint: "e.g. 4.2x or +312%" })}
         {text("metricLabel", "Metric label", { required: true, hint: "e.g. ROAS" })}
@@ -246,7 +250,7 @@ export function CaseStudyForm({
             rows={4}
             value={v.results}
             onChange={(e) => set("results", e.target.value)}
-            placeholder={"ROAS | 1.6 | 4.2 | x\nCost per lead | 920 | 540 | ₹ | lower"}
+            placeholder={"Organic leads | 38 | 157\nResponse time | 1440 | 8 | min | lower"}
             className={`${inputClass} h-auto py-3 font-mono`}
           />
         </FormField>

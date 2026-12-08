@@ -35,7 +35,7 @@ export function NewsletterForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="relative max-w-sm">
       <label htmlFor="newsletter-email" className="font-display mb-2 block text-sm font-semibold">
-        Get marketing tips in your inbox
+        Get SEO and web tips in your inbox
       </label>
       <div className="flex gap-2">
         <input

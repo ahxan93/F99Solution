@@ -1,7 +1,5 @@
-import { brandContent } from "./service-content/brand";
 import { extraContent } from "./service-content/extra";
 import { growthContent } from "./service-content/growth";
-import { socialContent } from "./service-content/social";
 import { webContent } from "./service-content/web";
 import type { ServiceContent, ServiceExtra } from "./service-types";
 
@@ -16,9 +14,7 @@ export type Service = ServiceBase & ServiceContent & Omit<ServiceExtra, "extraFa
 
 const content: Record<string, ServiceContent> = {
   ...growthContent,
-  ...socialContent,
   ...webContent,
-  ...brandContent,
 };
 
 export const services: Service[] = serviceBase.map((b) => {

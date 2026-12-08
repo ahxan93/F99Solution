@@ -22,10 +22,10 @@ export function FinalCta() {
             className="absolute -top-24 -right-24 size-72 rounded-full bg-white/10 blur-3xl"
           />
           <h2 className="relative mx-auto max-w-2xl text-3xl font-bold md:text-5xl">
-            Ready to grow? Start with a free, no-obligation audit.
+            Have a project in mind? Start with a free, no-obligation audit.
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-white/80">
-            We&apos;ll review your website, SEO and ads, and send back clear, prioritised quick
+            We&apos;ll review your website, SEO and tracking, and send back clear, prioritised quick
             wins.
           </p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">

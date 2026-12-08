@@ -23,7 +23,11 @@ export function getSlotPhoto(slot: string): SlotPhoto | null {
   if (!fs.existsSync(file)) return null;
   // ?v=<mtime>: the image optimizer caches by URL, so a replaced file must change its URL to show.
   const v = Math.floor(fs.statSync(file).mtimeMs);
-  return { src: `/images/${s.file}?v=${v}`, alt: imageCredits[slot]?.alt ?? s.alt, blurDataURL: imageBlurs[slot] ?? BLUR };
+  return {
+    src: `/images/${s.file}?v=${v}`,
+    alt: imageCredits[slot]?.alt ?? s.alt,
+    blurDataURL: imageBlurs[slot] ?? BLUR,
+  };
 }
 
 /** Blog post slug -> image slot key. */
@@ -37,10 +41,7 @@ export const blogSlot = (slug: string): string =>
 /** Case study slug -> image slot key. */
 export const caseSlot = (slug: string): string =>
   ({
-    "sample-d2c-fashion-meta-ads": "case-d2c-fashion",
     "sample-local-clinic-seo": "case-clinic",
     "sample-b2b-saas-crm": "case-b2b-saas",
-    "sample-real-estate-google-ads": "case-real-estate",
-    "sample-restaurant-social-media": "case-restaurant",
     "sample-coaching-website-funnel": "case-coaching",
   })[slug] ?? `case-${slug}`;

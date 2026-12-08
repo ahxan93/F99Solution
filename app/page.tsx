@@ -9,7 +9,6 @@ import { Stats } from "@/components/sections/stats";
 import { Process } from "@/components/sections/process";
 import { CaseStudies } from "@/components/sections/case-studies";
 import { Testimonials } from "@/components/sections/testimonials";
-import { PricingPreview } from "@/components/sections/pricing-preview";
 import { getCaseStudies, getTestimonials } from "@/lib/content";
 import { Faq } from "@/components/sections/faq";
 import { SeoIntro } from "@/components/sections/seo-intro";
@@ -42,7 +41,6 @@ export default async function HomePage() {
       </div>
       <CaseStudies items={caseStudies.filter((c) => !c.slug.startsWith("sample-"))} />
       <Testimonials testimonials={testimonials} />
-      <PricingPreview />
       <div className="container-page pt-4 pb-4">
         <AreasServed />
       </div>

@@ -4,7 +4,6 @@ import { useMemo, useRef, type MouseEvent } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { HeroServiceItem } from "@/lib/service-nav";
-import { FacebookIcon, InstagramIcon } from "@/components/ui/social-icons";
 import { ServiceIcon } from "@/components/ui/service-icon";
 import { cn } from "@/lib/utils";
 import type { OrbitStore } from "./orbit-store";
@@ -127,13 +126,6 @@ export function CardLink({
     onNavigate(href);
   };
 
-  const Icon =
-    hero.brandIcon === "facebook"
-      ? FacebookIcon
-      : hero.brandIcon === "instagram"
-        ? InstagramIcon
-        : null;
-
   return (
     <div
       ref={(el) => {
@@ -166,11 +158,7 @@ export function CardLink({
             mobile ? "size-6" : "size-9",
           )}
         >
-          {Icon ? (
-            <Icon className={mobile ? "size-4" : "size-5"} />
-          ) : (
-            <ServiceIcon name={service.icon} className={mobile ? "size-4" : "size-5"} />
-          )}
+          <ServiceIcon name={service.icon} className={mobile ? "size-4" : "size-5"} />
         </span>
         <span
           className={cn(

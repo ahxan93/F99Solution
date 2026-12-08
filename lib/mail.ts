@@ -1,7 +1,10 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { siteConfig, whatsappLink } from "@/config/site";
-import type { LeadSource } from "@/lib/validators";
+import type { LeadInput } from "@/lib/validators";
+
+/** Sources a visitor can still submit (old "calculator" leads only exist in the database). */
+type LeadSource = LeadInput["source"];
 
 const esc = (v: unknown): string =>
   String(v ?? "")
@@ -35,17 +38,14 @@ export interface LeadMailData {
   email: string;
   phone?: string;
   service?: string;
-  budget?: string;
   website?: string;
   businessType?: string;
   message?: string;
-  details?: Record<string, string | number>;
 }
 
 const sourceLabel: Record<LeadSource, string> = {
   contact: "Contact form",
   audit: "Free audit request",
-  calculator: "ROI calculator report",
   newsletter: "Newsletter signup",
   "exit-intent": "Exit-intent popup",
 };
@@ -84,9 +84,6 @@ async function send(to: string, subject: string, html: string, replyTo?: string)
 /** Notify the admin of a new lead. */
 export async function sendAdminNotification(lead: LeadMailData): Promise<void> {
   const to = process.env.ADMIN_NOTIFY_EMAIL ?? siteConfig.contact.email;
-  const detailPairs = Object.entries(lead.details ?? {}).map(
-    ([k, v]) => [k, v] as [string, unknown],
-  );
   const html = shell(`
     <h2 style="margin:0 0 12px">New lead: ${esc(sourceLabel[lead.source])}</h2>
     <table style="border-collapse:collapse;font-size:14px">${rows([
@@ -94,11 +91,9 @@ export async function sendAdminNotification(lead: LeadMailData): Promise<void> {
       ["Email", lead.email],
       ["Phone", lead.phone],
       ["Service", lead.service],
-      ["Budget", lead.budget],
       ["Website", lead.website],
       ["Business", lead.businessType],
       ["Message", lead.message],
-      ...detailPairs,
     ])}</table>
     <p style="margin-top:24px;color:#5b6478">— ${esc(siteConfig.teamName)}</p>`);
   await send(
@@ -121,13 +116,9 @@ export async function sendAutoReply(lead: LeadMailData): Promise<void> {
       subject: "Your free audit request is in",
       text: "Thanks for requesting a free audit. We'll review your website and email your personalised findings within 2 working days.",
     },
-    calculator: {
-      subject: "Your ad budget & ROI report",
-      text: "Here are the figures from the calculator. These are estimates based on the numbers you entered.",
-    },
     newsletter: {
       subject: `Welcome to ${siteConfig.name}`,
-      text: "Thanks for subscribing. You'll get practical marketing tips from us — no spam, unsubscribe anytime.",
+      text: "Thanks for subscribing. You'll get practical SEO and web tips from us — no spam, unsubscribe anytime.",
     },
     "exit-intent": {
       subject: "Your free audit is on its way",
@@ -135,17 +126,10 @@ export async function sendAutoReply(lead: LeadMailData): Promise<void> {
     },
   };
   const c = copy[lead.source];
-  const detailRows =
-    lead.source === "calculator" && lead.details
-      ? `<table style="border-collapse:collapse;font-size:14px;margin:12px 0">${rows(
-          Object.entries(lead.details).map(([k, v]) => [k, v] as [string, unknown]),
-        )}</table>`
-      : "";
 
   const html = shell(`
     <p>Hi ${esc(first)},</p>
     <p>${esc(c.text)}</p>
-    ${detailRows}
     <p>Need an answer sooner? <a href="${esc(whatsappLink())}">Message us on WhatsApp</a>.</p>
     <p style="margin-top:24px">Warm regards,<br/><strong>${esc(siteConfig.teamName)}</strong></p>`);
   await send(lead.email, c.subject, html);

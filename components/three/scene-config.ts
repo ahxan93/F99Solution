@@ -71,7 +71,7 @@ export interface CardSlot {
   angle: number;
 }
 
-/** 8 desktop cards: two per ring, spaced so they never bunch up. */
+/** Up to 8 desktop cards: two per ring, spaced so they never bunch up. */
 export const DESKTOP_SLOTS: CardSlot[] = [
   { ring: 0, angle: 0.2 },
   { ring: 1, angle: 3.0 },

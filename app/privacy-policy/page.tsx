@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata(pageSeo["/privacy-policy"], "/pr
  * rate limiting, consent-gated analytics). Have it reviewed by a qualified
  * professional and update the date/details before relying on it.
  */
-const UPDATED = "1 November 2026";
+const UPDATED = "8 December 2026";
 
 const { contact, name } = siteConfig;
 
@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
   {
     heading: "Who we are",
     body: [
-      `${name} ("we", "us") is a digital marketing agency based in ${contact.address.city}, ${contact.address.country}. This policy explains what personal information we collect through this website, why, and the choices you have.`,
+      `${name} ("we", "us") is an SEO, web development and custom software company based in ${contact.address.city}, ${contact.address.country}. This policy explains what personal information we collect through this website, why, and the choices you have.`,
       <>
         Questions? Email us at{" "}
         <a className="text-accent underline" href={`mailto:${contact.email}`}>
@@ -32,8 +32,7 @@ const sections: LegalSection[] = [
   {
     heading: "Information we collect",
     list: [
-      "Details you submit through our forms: name, email address, phone number, website address, business type, service and budget preferences, and your message.",
-      "Calculator inputs and results, if you ask us to email you an ROI report.",
+      "Details you submit through our forms: name, email address, phone number, website address, business type, the service you are interested in, and your message.",
       "Your email address, if you subscribe to our newsletter or use the free-audit popup.",
       "Technical data: your IP address (used for spam protection and rate limiting) and basic request information.",
       "Analytics and advertising data (pages viewed, device, approximate location, ad interactions) — only if you accept optional cookies.",
@@ -45,7 +44,7 @@ const sections: LegalSection[] = [
       "To reply to enquiries, prepare audits and send the reports you request.",
       "To manage our client pipeline and follow up on your enquiry.",
       "To keep the website secure and prevent spam and abuse.",
-      "To understand how the website is used and to measure and improve our marketing — only with your consent for optional cookies.",
+      "To understand how the website is used and to measure and improve it — only with your consent for optional cookies.",
       "To send newsletters or marketing emails, only if you subscribed. You can unsubscribe at any time.",
     ],
   },

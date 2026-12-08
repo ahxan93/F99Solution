@@ -1,6 +1,6 @@
 import type { ServiceContent } from "../service-types";
 
-/** Content for the "Web & Tech" services. Keyed by service slug. */
+/** Content for the website, store, software and CRM services. Keyed by service slug. */
 export const webContent: Record<string, ServiceContent> = {
   "website-design-development": {
     h1: "Website Development Company in Mumbai for Fast, High-Converting Websites",
@@ -8,13 +8,13 @@ export const webContent: Record<string, ServiceContent> = {
       "We are a website development company in Mumbai that builds fast, mobile-first websites designed to rank on Google and turn visitors into enquiries. You get clear scope, a fixed timeline, SEO-ready structure and tracking from day one.",
     topic: "website design and development",
     what: [
-      "Website design and development covers planning the structure, designing the pages, writing and building them, and connecting forms, analytics and your other tools. A good website is more than a digital brochure. It is your main sales asset and the destination for your ads and search traffic.",
+      "Website design and development covers planning the structure, designing the pages, writing and building them, and connecting forms, analytics and your other tools. A good website is more than a digital brochure. It is your main sales asset and the place your search traffic and referrals arrive.",
       "Speed, clarity and trust decide whether visitors stay. We design around your customer's questions, build with modern frameworks for fast loading, and set up the technical SEO basics so search engines can understand every page.",
     ],
     whoFor: [
       "Businesses launching a new website or replacing an outdated one.",
       "Service companies that need a site that generates enquiries.",
-      "Ecommerce brands that want a fast, branded store.",
+      "Retailers that want a fast, branded online store.",
       "Startups that need a credible first version quickly.",
       "Businesses whose site is slow, hard to edit or not mobile-friendly.",
     ],
@@ -45,7 +45,7 @@ export const webContent: Record<string, ServiceContent> = {
       },
       {
         title: "Support",
-        text: "We train your team, document the site and offer ongoing care plans.",
+        text: "We train your team, document the site and offer ongoing care.",
       },
     ],
     deliverables: [
@@ -65,12 +65,12 @@ export const webContent: Record<string, ServiceContent> = {
     ],
     results: [
       "A typical business website goes live in three to six weeks, depending on size and how quickly feedback arrives. After launch, search visibility builds over the following months as pages are indexed and improved.",
-      "A new site does not guarantee more leads on its own, but a fast, clear, well-tracked site gives your SEO and ads a much stronger place to send traffic.",
+      "A new site does not guarantee more leads on its own, but a fast, clear, well-tracked site gives your SEO and word of mouth a much stronger place to send people.",
     ],
     faqs: [
       {
-        q: "How much does website development cost in Mumbai?",
-        a: "Cost depends on pages, design depth and functionality. A simple business website costs far less than a custom ecommerce or portal build. We scope your requirements and give a fixed quote.",
+        q: "How is the cost of a website or software project decided?",
+        a: "It depends on scope: the number of pages, features and integrations, and the design depth. We give a fixed quote after a free call.",
       },
       {
         q: "How long does it take to build a website?",
@@ -90,22 +90,121 @@ export const webContent: Record<string, ServiceContent> = {
       },
       {
         q: "Do you provide hosting and maintenance?",
-        a: "We can recommend and set up hosting and offer maintenance plans covering updates, backups, security and small changes.",
+        a: "We can recommend and set up hosting and offer ongoing maintenance covering updates, backups, security and small changes.",
       },
       {
         q: "Will my website work on mobile phones?",
         a: "Yes. We design mobile-first because most visitors in India browse on phones. We test on real devices and screen sizes before launch.",
       },
     ],
-    related: ["seo", "landing-pages-funnels", "full-stack-development"],
-    blog: "digital-marketing-cost-india",
+    related: ["seo", "ecommerce-development", "landing-pages-funnels"],
+    blog: "local-seo-mumbai-guide",
+  },
+
+  "ecommerce-development": {
+    h1: "Ecommerce Website Development in India on Shopify, WooCommerce or Custom Code",
+    intro:
+      "Our ecommerce website development in India covers Shopify, WooCommerce and custom-coded online stores. We build fast, mobile-first shops with secure payments, simple product management, SEO-ready pages and accurate sales tracking from the first day.",
+    topic: "ecommerce website development",
+    what: [
+      "Ecommerce development is the work of building an online store that can take orders: the catalogue, product pages, cart, checkout, payments, shipping rules and the admin screens your team uses every day.",
+      "The right platform depends on your products and process. Shopify is quick to run, WooCommerce gives control on top of WordPress, and a custom-coded store fits unusual order logic, workflows or integrations that off-the-shelf tools handle badly.",
+    ],
+    whoFor: [
+      "Retailers and manufacturers selling online for the first time.",
+      "Sellers moving from marketplaces to their own store.",
+      "Stores that are slow, hard to manage or awkward on phones.",
+      "Businesses outgrowing their current platform or paying for too many plugins.",
+      "B2B suppliers that need customer-specific catalogues or order approval.",
+    ],
+    includes: [
+      "Platform advice: Shopify, WooCommerce or custom code",
+      "Store design for phones first",
+      "Product catalogue, variants, filters and search",
+      "Payment gateway, tax and shipping setup",
+      "Order, inventory and customer management",
+      "SEO foundations and sales tracking",
+    ],
+    process: [
+      {
+        title: "Scope",
+        text: "We list products, payment and shipping needs, integrations and who will manage the store.",
+      },
+      {
+        title: "Design",
+        text: "We design the home, category, product and checkout screens for your approval.",
+      },
+      {
+        title: "Build",
+        text: "We develop the store, connect payments and shipping and import your catalogue.",
+      },
+      {
+        title: "Test",
+        text: "We place test orders on real phones and check taxes, emails, refunds and tracking.",
+      },
+      {
+        title: "Launch and support",
+        text: "We handle domain and redirects, train your team and watch the first orders closely.",
+      },
+    ],
+    deliverables: [
+      "Live, tested online store",
+      "Payment and shipping configuration",
+      "Imported product catalogue",
+      "Sales and conversion tracking",
+      "Admin training and documentation",
+    ],
+    tools: ["Shopify", "WooCommerce", "Next.js and Node.js", "Razorpay or similar", "GA4"],
+    costFactors: [
+      "Scope: a small catalogue on a ready theme is far less work than a custom design.",
+      "Pages and templates: category, product, content and campaign layouts.",
+      "Features: subscriptions, bulk ordering, multiple currencies or customer logins.",
+      "Integrations: payments, courier partners, accounting, CRM and inventory systems.",
+      "Catalogue: the number of products and how clean the existing data is.",
+    ],
+    results: [
+      "A standard Shopify or WooCommerce store usually goes live in three to six weeks once products and policies are ready. Custom-coded stores take longer, and we split them into milestones.",
+      "A well-built store removes friction at checkout, but it does not create demand on its own. Plan for SEO and promotion after launch.",
+    ],
+    faqs: [
+      {
+        q: "Is Shopify or WooCommerce better for my store?",
+        a: "Shopify is simpler to run and handles hosting and security for you. WooCommerce suits businesses already on WordPress that want more control. We recommend based on your catalogue, team and integrations.",
+      },
+      {
+        q: "When does a custom-coded store make sense?",
+        a: "When your discount rules, ordering process or integrations do not fit a standard platform, or when plugin workarounds have become slow and fragile.",
+      },
+      {
+        q: "How is the cost of an online store decided?",
+        a: "It depends on scope: the platform, number of page templates, features and integrations. We give a fixed quote after a free call.",
+      },
+      {
+        q: "Which payment methods can my store accept?",
+        a: "Through Indian payment gateways you can accept UPI, cards, net banking and wallets, with cash on delivery where your courier supports it.",
+      },
+      {
+        q: "Can you move my existing store to a new platform?",
+        a: "Yes. We migrate products, customers and orders where the platforms allow it, and set up redirects so existing search rankings are protected.",
+      },
+      {
+        q: "Will I be able to add products myself?",
+        a: "Yes. We set up the admin so your team can add products, change stock and process orders, and we train you on real examples.",
+      },
+      {
+        q: "Do I own the store?",
+        a: "Yes. The domain, platform account, payment gateway and code are in your name, with full access for you.",
+      },
+    ],
+    related: ["website-design-development", "seo", "analytics-tracking"],
+    blog: "local-seo-mumbai-guide",
   },
 
   "full-stack-development": {
-    h1: "Full Stack Web Application Development in India for Custom Business Tools",
+    h1: "Custom Software Development in India: Full-Stack Web Apps for Your Business",
     intro:
-      "We provide full stack web application development in India for dashboards, portals, booking systems and internal tools. Our team builds with React, Node.js and MongoDB, with secure logins, clean code and a clear roadmap from idea to launch.",
-    topic: "full stack web application development",
+      "We provide custom software development in India: full-stack dashboards, portals, booking systems and internal tools. Our team builds with React, Node.js and MongoDB, with secure logins, clean code and a clear roadmap from idea to launch.",
+    topic: "custom software development",
     what: [
       "A web application does more than display information. It lets users log in, submit data, make bookings or payments and manage their own accounts, while your team manages everything from an admin panel. Full stack development covers both the screens people see and the server, database and security behind them.",
       "Off-the-shelf software often forces your process to fit its limits. A custom application fits how you work, connects to the tools you already use and grows with you.",
@@ -168,8 +267,8 @@ export const webContent: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        q: "How much does custom web application development cost in India?",
-        a: "Cost depends on features, integrations and design. We scope your requirements and give a fixed or milestone-based quote, so you know the investment before work begins.",
+        q: "How is the cost of a website or software project decided?",
+        a: "It depends on scope: features, user roles, integrations and design. We give a fixed or milestone-based quote after a free call, so you know the investment before work begins.",
       },
       {
         q: "How long does it take to build a web application?",
@@ -193,17 +292,17 @@ export const webContent: Record<string, ServiceContent> = {
       },
       {
         q: "Do you offer support after launch?",
-        a: "Yes. A support window is included and ongoing maintenance plans cover updates, monitoring and new features.",
+        a: "Yes. A support window is included, and ongoing maintenance covers updates, monitoring and new features.",
       },
     ],
     related: ["website-design-development", "crm-automation", "analytics-tracking"],
-    blog: "digital-marketing-cost-india",
+    blog: "local-seo-mumbai-guide",
   },
 
   "crm-automation": {
-    h1: "CRM Setup Services in India That Capture and Follow Up Every Lead",
+    h1: "CRM Setup and Development in India That Follows Up Every Lead",
     intro:
-      "Our CRM setup services make sure every enquiry is captured, assigned and followed up on time. We configure HubSpot, Zoho or a custom CRM, connect your ads, website and WhatsApp, and automate reminders so no lead goes cold.",
+      "Our CRM setup and development services in India make sure every enquiry is captured, assigned and followed up on time. We configure HubSpot or Zoho, or build a custom CRM, connect your website and WhatsApp, and automate reminders so no lead goes cold.",
     topic: "CRM setup and automation",
     what: [
       "A CRM, or customer relationship management system, is where your leads, conversations and deals live. A good setup shows who enquired, where they came from, what was said and what should happen next.",
@@ -212,13 +311,13 @@ export const webContent: Record<string, ServiceContent> = {
     whoFor: [
       "Businesses that track leads in spreadsheets, notebooks or WhatsApp chats.",
       "Real estate, education and healthcare teams that handle many enquiries.",
-      "Companies running ads that cannot tell which leads became customers.",
+      "Companies that cannot tell which enquiries became customers.",
       "Sales teams that miss follow-ups.",
       "Business owners who want a clear view of the pipeline.",
     ],
     includes: [
       "CRM selection and setup",
-      "Lead capture from forms, ads, calls and WhatsApp",
+      "Lead capture from website forms, calls, email and WhatsApp",
       "Pipeline stages, scoring and assignment rules",
       "Automated email, SMS and WhatsApp follow-ups",
       "Reminders, tasks and sales dashboards",
@@ -255,9 +354,9 @@ export const webContent: Record<string, ServiceContent> = {
     ],
     tools: ["HubSpot", "Zoho CRM", "Zapier or Make", "WhatsApp Business API", "Google Sheets"],
     costFactors: [
-      "CRM platform and the number of user licences.",
-      "Number of lead sources and integrations.",
-      "Complexity of pipelines and automation rules.",
+      "Scope: the platform chosen and how many people will use it.",
+      "Integrations: the number of lead sources and connected tools.",
+      "Features: pipelines, automation rules and custom screens.",
       "Data migration from spreadsheets or an old CRM.",
       "Training and ongoing support needs.",
     ],
@@ -272,19 +371,19 @@ export const webContent: Record<string, ServiceContent> = {
       },
       {
         q: "Which CRM is best for Indian businesses?",
-        a: "HubSpot suits growing teams that want marketing and sales together, Zoho suits cost-conscious businesses and custom CRMs suit unusual processes. We recommend based on your team and budget.",
+        a: "HubSpot suits teams that want sales and customer communication together, Zoho suits businesses that want broad features with flexibility, and custom CRMs suit unusual processes. We recommend based on your team and workflow.",
       },
       {
-        q: "How much do CRM setup services cost?",
-        a: "Cost depends on the platform, the number of integrations and the automation required. We scope it and give a fixed quote. Software licences are separate.",
+        q: "How is the cost of a CRM project decided?",
+        a: "It depends on scope: the platform, integrations, automation and data migration. We give a fixed quote after a free call. Software licences are billed by the vendor.",
       },
       {
         q: "How long does CRM implementation take?",
         a: "A standard setup takes two to four weeks, including testing and training. Larger migrations take longer.",
       },
       {
-        q: "Can the CRM connect to my Meta and Google ads?",
-        a: "Yes. Leads from Meta lead forms, Google forms and your website can flow into the CRM automatically with their source recorded.",
+        q: "Can the CRM connect to my website?",
+        a: "Yes. Enquiries from your website forms, landing pages and booking tools can flow into the CRM automatically with their source recorded.",
       },
       {
         q: "Can the CRM send WhatsApp messages automatically?",
@@ -295,7 +394,7 @@ export const webContent: Record<string, ServiceContent> = {
         a: "We keep the setup simple, train your team on real examples and provide a one-page guide. Adoption is the main factor in success, so we plan for it.",
       },
     ],
-    related: ["whatsapp-marketing", "email-marketing", "analytics-tracking"],
-    blog: "digital-marketing-cost-india",
+    related: ["full-stack-development", "landing-pages-funnels", "analytics-tracking"],
+    blog: "local-seo-mumbai-guide",
   },
 };

@@ -3,7 +3,6 @@ import { pageSeo } from "@/data/seo-keywords";
 import { buildMetadata } from "@/lib/metadata";
 import { Clock, ExternalLink, Headset, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/config/site";
-import { pricingPlans } from "@/data/pricing";
 import { PageHero } from "@/components/sections/page-hero";
 import { getServiceTitles } from "@/lib/service-nav";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -13,18 +12,7 @@ import { WhatsappIcon } from "@/components/ui/social-icons";
 
 export const metadata: Metadata = buildMetadata(pageSeo["/contact"], "/contact");
 
-type SearchParams = Promise<{ plan?: string | string[] }>;
-
-export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
-  const { plan } = await searchParams;
-  const planId = Array.isArray(plan) ? plan[0] : plan;
-  const selected = pricingPlans.find((p) => p.id === planId);
-  const defaultMessage = selected
-    ? `I'm interested in the ${selected.name} plan.`
-    : planId === "custom"
-      ? "I'd like a custom quote for a web / app / CRM project."
-      : "";
-
+export default function ContactPage() {
   const { contact } = siteConfig;
 
   return (
@@ -33,13 +21,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         eyebrow="Contact"
         title={
           <>
-            Contact our <span className="text-gradient">digital marketing agency</span> in Mumbai
+            Contact our <span className="text-gradient">SEO and web development</span> company in
+            Mumbai
           </>
         }
-        description="Reach our digital marketing agency in Mumbai for a free consultation. Tell us your goals and budget, and our team replies within one working day, usually sooner."
+        description="Contact our SEO and web development company in Mumbai for a free consultation. Tell us about your project and our team replies within one working day, usually sooner."
       />
-      <section className="container-page grid gap-10 pb-24 lg:grid-cols-[1.3fr_1fr]">
-        <ContactForm serviceTitles={getServiceTitles()} defaultMessage={defaultMessage} />
+      <section className="container-page grid gap-10 pb-24 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+        <ContactForm serviceTitles={getServiceTitles()} />
 
         <aside className="space-y-5">
           <SlotImage

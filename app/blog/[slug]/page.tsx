@@ -33,11 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${post.title} | ${siteConfig.name}`,
     description: post.description,
   };
-  return buildMetadata(seo, `/blog/${post.slug}`, {
+  const metadata = buildMetadata(seo, `/blog/${post.slug}`, {
     type: "article",
     publishedTime: post.date,
     modifiedTime: post.updated,
   });
+  return post.noindex ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
@@ -65,7 +66,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           href="/blog"
           className="text-muted hover:text-accent mb-8 inline-flex items-center gap-2 text-sm"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" /> All digital marketing guides
+          <ArrowLeft className="size-4" aria-hidden="true" /> All guides
         </Link>
         <p className="text-accent text-xs font-semibold tracking-widest uppercase">
           {post.category}
@@ -133,11 +134,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <aside className="border-border bg-surface mt-12 rounded-2xl border p-6">
           <p className="font-semibold">About the author</p>
           <p className="text-muted mt-2 text-sm leading-relaxed">
-            Written by the {siteConfig.name} team: specialists in SEO, performance advertising,
-            content and web development based in {siteConfig.contact.address.city}. Guides are
-            reviewed and updated when platforms or best practice change.{" "}
+            Written by the {siteConfig.name} team: specialists in SEO, web development and custom
+            software based in {siteConfig.contact.address.city}. Guides are reviewed and updated
+            when platforms or best practice change.{" "}
             <Link href="/about" className="text-accent underline underline-offset-4">
-              Meet our digital marketing team
+              Meet our team
             </Link>
             .
           </p>
@@ -150,7 +151,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
       {related.length > 0 && (
         <section className="container-page max-w-5xl pb-20">
-          <h2 className="mb-6 text-2xl font-bold">More digital marketing guides</h2>
+          <h2 className="mb-6 text-2xl font-bold">More guides</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {related.map((r) => (
               <Link

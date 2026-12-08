@@ -2,20 +2,13 @@ import type { Metadata } from "next";
 import { pageSeo } from "@/data/seo-keywords";
 import { buildMetadata } from "@/lib/metadata";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, ScanSearch } from "lucide-react";
+import { ArrowUpRight, ScanSearch } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { TiltCard } from "@/components/ui/tilt-card";
 
 export const metadata: Metadata = buildMetadata(pageSeo["/tools"], "/tools");
 
 const tools = [
-  {
-    href: "/tools/roi-calculator",
-    Icon: Calculator,
-    title: "Ad Budget & ROI Calculator",
-    text: "Enter your budget, CPC, conversion rate and order value to estimate leads, sales and ROAS.",
-    cta: "Open calculator",
-  },
   {
     href: "/tools/free-audit",
     Icon: ScanSearch,
@@ -32,13 +25,12 @@ export default function ToolsPage() {
         eyebrow="Free tools"
         title={
           <>
-            Free digital marketing tools for{" "}
-            <span className="text-gradient">Indian businesses</span>
+            Free website audit tools for <span className="text-gradient">Indian businesses</span>
           </>
         }
-        description="Our free digital marketing tools help you plan an ad budget and find quick wins on your website. Use the calculator instantly, or request a free audit and we do the heavy lifting."
+        description="Our free website audit tools help you find quick wins on speed, SEO and tracking. Request a review and we do the heavy lifting."
       />
-      <section className="container-page grid gap-5 pb-24 md:grid-cols-2">
+      <section className="container-page grid max-w-2xl gap-5 pb-24">
         {tools.map(({ href, Icon, title, text, cta }) => (
           <TiltCard key={href}>
             <Link href={href} className="block h-full p-8">

@@ -9,13 +9,11 @@ export const siteConfig = {
   legalName: "F99 Solution",
   /** Short text mark shown in the logo square, favicon and social image. */
   logoMark: "F99",
-  tagline: "Growth marketing, design & technology for ambitious brands.",
+  tagline: "SEO, websites and custom software that bring you customers.",
   description:
-    "F99 Solution is a Mumbai-based digital marketing agency delivering SEO, performance ads, social media, web development and CRM automation that turn attention into revenue.",
+    "F99 Solution is an SEO, web development and custom software company in Mumbai, building websites, online stores, web apps and CRM automation that bring you customers.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_IN",
-  currency: "INR",
-  currencySymbol: "₹",
 
   /** Team name used to sign emails and as the blog author. */
   teamName: "Team F99 Solution",
@@ -54,7 +52,7 @@ export const siteConfig = {
     phoneSchema: "+91-7738634231", // E.164-style format for JSON-LD telephone
     email: "hello@f99solution.com", // PLACEHOLDER
     whatsappNumber: "917738634231", // wa.me format, no + or spaces
-    whatsappMessage: "Hi F99 Solution, I'd like to know more about your services",
+    whatsappMessage: "Hi F99 Solution, I'd like to discuss a website / SEO / software project",
     address: {
       street: "Office No. 000, Sample Business Hub", // PLACEHOLDER
       city: "Mumbai",

@@ -19,10 +19,10 @@ export default async function PortfolioPage() {
         eyebrow="Portfolio"
         title={
           <>
-            Digital marketing case studies from <span className="text-gradient">India</span>
+            SEO and web development case studies from <span className="text-gradient">India</span>
           </>
         }
-        description="Browse digital marketing case studies from India by service, from SEO to Meta Ads and CRM. Each one shows the challenge, strategy and results. Sample entries are labelled."
+        description="Browse SEO and web development case studies by service, from local SEO to CRM and landing pages. Each one shows the challenge, approach and results. Sample entries are labelled."
       />
       <section className="container-page pb-24">
         <PortfolioGrid

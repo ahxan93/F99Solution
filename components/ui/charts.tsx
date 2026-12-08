@@ -16,7 +16,7 @@ interface BeforeAfterProps {
 
 const fmt = (n: number, unit?: string) => {
   const v = Number.isInteger(n) ? n.toLocaleString("en-IN") : n.toFixed(1);
-  if (unit === "₹") return `₹${v}`;
+  if (unit === "\u20B9") return `\u20B9${v}`; // admin-entered currency unit
   return unit ? `${v}${unit}` : v;
 };
 

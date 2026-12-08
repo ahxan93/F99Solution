@@ -19,7 +19,7 @@ export function buildMetadata(
       url: "/opengraph-image",
       width: 1200,
       height: 630,
-      alt: "F99 Solution: digital marketing agency in Mumbai",
+      alt: "F99 Solution: SEO, web and software company in Mumbai",
     },
   ];
   return {

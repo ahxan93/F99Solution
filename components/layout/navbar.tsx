@@ -159,7 +159,7 @@ export function Navbar({ nav }: { nav: ServiceNav }) {
                   id="services-mega-menu"
                   className="animate-menu-in bg-surface border-border fixed top-[4.75rem] left-1/2 w-[min(72rem,calc(100vw-3rem))] -translate-x-1/2 rounded-3xl border p-6 shadow-2xl"
                 >
-                  <div className="grid grid-cols-4 gap-6">
+                  <div className="grid grid-cols-3 gap-6">
                     {serviceCategories.map((cat) => (
                       <div key={cat}>
                         <p className="text-muted mb-3 text-xs font-semibold tracking-widest uppercase">
@@ -195,7 +195,7 @@ export function Navbar({ nav }: { nav: ServiceNav }) {
                   </div>
                   <div className="border-border mt-5 flex items-center justify-between border-t pt-4 text-sm">
                     <span className="text-muted">
-                      Not sure what you need? We&apos;ll recommend a plan.
+                      Not sure what you need? We&apos;ll suggest where to start.
                     </span>
                     <Link
                       href="/services"

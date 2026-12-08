@@ -94,11 +94,11 @@ export function ExitIntentPopup() {
                 Before you go
               </p>
               <Dialog.Title className="font-display mt-2 text-2xl leading-tight font-bold">
-                Get a free website &amp; marketing audit
+                Get a free website &amp; SEO audit
               </Dialog.Title>
               <Dialog.Description className="text-muted mt-2 text-sm">
-                Leave your email and we&apos;ll send a personalised review with quick wins — no
-                obligation.
+                Leave your email and we&apos;ll send a personalised review of your website and SEO,
+                with quick wins and no obligation.
               </Dialog.Description>
               <form onSubmit={onSubmit} noValidate className="relative mt-5 space-y-3">
                 <label htmlFor="exit-email" className="sr-only">

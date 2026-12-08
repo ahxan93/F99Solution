@@ -19,17 +19,17 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Digital marketing services in <span className="text-gradient">Mumbai</span> and across
-            India
+            SEO and web development services in <span className="text-gradient">Mumbai</span> and
+            across India
           </>
         }
-        description="Our digital marketing services in Mumbai cover SEO, paid ads, social media, web development and CRM automation. Choose one service or combine them into a complete growth system."
+        description="Our SEO and web development services in Mumbai cover websites, online stores, landing pages, custom software, CRM and analytics. Start with one or combine them."
       >
         <ButtonLink href="/tools/free-audit" size="lg">
           Get Free Audit
         </ButtonLink>
-        <ButtonLink href="/pricing" size="lg" variant="outline">
-          See Pricing
+        <ButtonLink href="/contact" size="lg" variant="outline">
+          Get a free quote
         </ButtonLink>
       </PageHero>
 

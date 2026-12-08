@@ -20,11 +20,11 @@ export default function CareersPage() {
         eyebrow="Careers"
         title={
           <>
-            Digital marketing jobs in Mumbai:{" "}
+            Web developer and SEO jobs in Mumbai:{" "}
             <span className="text-gradient">build your career with us</span>
           </>
         }
-        description="We are a growing digital marketing agency in Mumbai hiring for SEO, ads, content and development. We look for curious people who like owning results."
+        description="We are a growing web development company in Mumbai that hires for SEO, design and development. We look for curious people who like owning results."
       />
 
       <section className="container-page pb-20">

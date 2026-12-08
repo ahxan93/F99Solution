@@ -40,9 +40,7 @@ function Column({ title, links }: { title: string; links: { label: string; href:
 
 export function Footer() {
   const { contact } = siteConfig;
-  const topServices = services
-    .slice(0, 8)
-    .map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
+  const serviceLinks = services.map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
 
   return (
     <footer className="border-border bg-surface mt-24 border-t pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
@@ -104,7 +102,7 @@ export function Footer() {
         </div>
 
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-          <Column title="Services" links={topServices} />
+          <Column title="Services" links={serviceLinks} />
           <Column title="Company" links={footerCompany} />
           <div className="space-y-8">
             <Column title="Free Tools" links={footerTools} />
@@ -120,7 +118,7 @@ export function Footer() {
           </p>
           <CookieSettingsButton className="hover:text-accent underline underline-offset-2" />
           <p>
-            Digital marketing agency in {siteConfig.contact.address.city},{" "}
+            SEO, web and software company in {siteConfig.contact.address.city},{" "}
             {siteConfig.contact.address.country}
           </p>
         </div>

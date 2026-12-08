@@ -19,6 +19,8 @@ export interface PostMeta {
   tags: string[];
   author: string;
   readingMinutes: number;
+  /** `noindex: true` in the frontmatter: hidden from lists and search engines until rewritten. */
+  noindex: boolean;
 }
 
 export interface Heading {
@@ -66,6 +68,7 @@ function parse(file: string): Post {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     author: String(data.author ?? siteConfig.blogAuthor),
     readingMinutes: readingMinutes(content),
+    noindex: data.noindex === true,
     content,
     headings: extractHeadings(content),
   };
@@ -81,12 +84,15 @@ export function getAllPosts(): Post[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+/** Posts that may be listed and indexed (blog index, sitemap, related and internal links). */
+export const getListedPosts = (): Post[] => getAllPosts().filter((p) => !p.noindex);
+
 export function getPost(slug: string): Post | undefined {
   return getAllPosts().find((p) => p.slug === slug);
 }
 
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
-  return getAllPosts()
+  return getListedPosts()
     .filter((p) => p.slug !== post.slug)
     .map((p) => ({
       p,

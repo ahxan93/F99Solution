@@ -11,17 +11,17 @@ const cards = [
   {
     Icon: Users,
     title: "A full team, not a one-person shop",
-    text: "Strategists, SEO specialists, performance marketers, designers, writers and developers work on every account. You get the depth of a full agency with one point of contact, so nothing falls between the cracks.",
+    text: "SEO specialists, web designers, developers and project managers work together. You get the depth of a full team with one point of contact, so nothing falls between the cracks.",
   },
   {
     Icon: LineChart,
     title: "Built around results you can measure",
-    text: "Before we spend a rupee, we agree what a lead or a sale is worth to you and set targets for cost per lead and return on ad spend. Tracking is tested first, and every month you receive a plain-language report that shows what we did, what it earned and what we will change next.",
+    text: "Before we start, we agree what an enquiry or a sale looks like for you. Tracking is tested first, and you receive plain-language reporting that shows what we did, what changed and what we will do next.",
   },
   {
     Icon: Layers,
-    title: "Marketing and technology together",
-    text: "Many agencies hand websites, tracking and CRM to someone else. We build them in-house, so your SEO, Meta Ads, Google Ads, landing pages and lead follow-up connect properly and your data stays clean.",
+    title: "SEO and software together",
+    text: "Many firms split websites, tracking and CRM between vendors. We build them in-house, so your search visibility, landing pages and lead follow-up connect properly and your data stays clean.",
   },
   {
     Icon: Compass,
@@ -31,10 +31,10 @@ const cards = [
 ];
 
 const checklist = [
-  "A free audit and a clear plan before you commit",
-  "Ad accounts, analytics and websites kept in your name",
-  "Plain-language reporting every month",
-  "Month-to-month engagements with clear notice terms",
+  "A free call and a clear scope before you commit",
+  "Domains, code, accounts and websites kept in your name",
+  "Plain-language progress reporting",
+  "A fixed quote, with changes agreed in writing",
   "Privacy-aware tracking and data handling",
 ];
 
@@ -47,33 +47,25 @@ export function SeoIntro() {
             Why choose {siteConfig.name}
           </p>
           <h2 id="why-heading" className="mt-3 text-3xl leading-tight font-bold md:text-4xl">
-            Why {siteConfig.name} is a results-driven digital marketing agency in Mumbai
+            Why choose us for SEO and custom software in Mumbai
           </h2>
           <div className="text-muted mt-6 space-y-4 leading-relaxed">
             <p>
-              {siteConfig.name} is a digital marketing agency in Mumbai that measures success by
-              enquiries and revenue, not impressions. Our team of specialists plans, builds and runs
-              your marketing in one place, so your ads, website, content and follow-up all work
-              toward the same goal.
+              {siteConfig.name} is an SEO, web development and custom software company in Mumbai
+              that measures success by enquiries and sales, not page views. One team plans, builds
+              and improves your website, search presence and follow-up system.
             </p>
             <p>
-              Our approach is simple. We find what holds your growth back, fix the foundations
-              first, such as tracking, website speed and a clear offer, and then scale the channels
-              that pay back. When something is not working, we say so and change it.
+              Our approach is simple. We find what holds you back, fix the foundations first, such
+              as website speed, tracking and a clear offer, and then build on what works. When
+              something is not working, we say so and change it.
             </p>
             <p>
-              Our services suit clinics, coaching centres, real estate firms, ecommerce brands, B2B
-              companies and local service businesses that want steady, trackable growth.
+              Our services suit clinics, coaching centres, real estate firms, online stores, B2B
+              companies and local service businesses that want dependable, trackable results.
             </p>
             <p>
               We also publish practical guides, such as{" "}
-              <Link
-                href="/blog/digital-marketing-cost-india"
-                className="text-accent underline underline-offset-4"
-              >
-                how much digital marketing costs in India
-              </Link>{" "}
-              and{" "}
               <Link
                 href="/blog/local-seo-mumbai-guide"
                 className="text-accent underline underline-offset-4"
@@ -109,33 +101,32 @@ export function SeoIntro() {
                 SEO services in Mumbai
               </Link>
               , a{" "}
-              <Link href="/services/meta-ads" className="text-accent underline underline-offset-4">
-                Meta Ads agency in India
-              </Link>{" "}
-              or a{" "}
               <Link
                 href="/services/website-design-development"
                 className="text-accent underline underline-offset-4"
               >
                 website development company in Mumbai
+              </Link>{" "}
+              or{" "}
+              <Link
+                href="/services/full-stack-development"
+                className="text-accent underline underline-offset-4"
+              >
+                custom software development
               </Link>
-              , we start with a free audit of what you have today. You will see the quick wins,
-              which channels deserve budget and what a realistic plan looks like.
+              , we start with a free look at what you have today. You will see the quick wins, what
+              to build first and what a realistic plan looks like.
             </p>
             <p className="text-muted mt-4 text-sm">
-              Explore all our{" "}
+              Explore{" "}
               <Link href="/services" className="text-accent underline underline-offset-4">
-                digital marketing services
-              </Link>
-              , compare{" "}
-              <Link href="/pricing" className="text-accent underline underline-offset-4">
-                packages and pricing
+                all our services
               </Link>{" "}
               or{" "}
               <Link href="/contact" className="text-accent underline underline-offset-4">
-                contact our Mumbai team
-              </Link>{" "}
-              to talk it through.
+                get a free quote from our Mumbai team
+              </Link>
+              .
             </p>
           </div>
           <div>
